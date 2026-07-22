@@ -3,6 +3,7 @@ package logic
 import (
 	"context"
 
+	"comm/common/bcryptx"
 	"comm/service/user/internal/svc"
 	"comm/service/user/pb/user"
 
@@ -31,9 +32,13 @@ func (l *LoginLogic) Login(in *user.LoginReq) (*user.LoginResp, error) {
 	if err != nil {
 		return nil, status.Error(400, "账号不存在，请注册")
 	}
-	if u.Password != in.Password {
+	err = bcryptx.ValidatePassword(u.Password, in.Password)
+	if err != nil {
 		return &user.LoginResp{}, status.Error(400, "密码错误")
 	}
+	// if u.Password != in.Password {
+	// 	return &user.LoginResp{}, status.Error(400, "密码错误")
+	// }
 
 	return &user.LoginResp{
 		UserId:   u.Id,

@@ -20,11 +20,14 @@ type (
 	RegistryResp       = user.RegistryResp
 	UpdatePasswordReq  = user.UpdatePasswordReq
 	UpdatePasswordResp = user.UpdatePasswordResp
+	UserInfoRequest    = user.UserInfoRequest
+	UserInfoResponse   = user.UserInfoResponse
 
 	User interface {
 		Login(ctx context.Context, in *LoginReq, opts ...grpc.CallOption) (*LoginResp, error)
 		Registry(ctx context.Context, in *RegistryReq, opts ...grpc.CallOption) (*RegistryResp, error)
 		UpdatePassword(ctx context.Context, in *UpdatePasswordReq, opts ...grpc.CallOption) (*UpdatePasswordResp, error)
+		UserInfo(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*UserInfoResponse, error)
 	}
 
 	defaultUser struct {
@@ -51,4 +54,9 @@ func (m *defaultUser) Registry(ctx context.Context, in *RegistryReq, opts ...grp
 func (m *defaultUser) UpdatePassword(ctx context.Context, in *UpdatePasswordReq, opts ...grpc.CallOption) (*UpdatePasswordResp, error) {
 	client := user.NewUserClient(m.cli.Conn())
 	return client.UpdatePassword(ctx, in, opts...)
+}
+
+func (m *defaultUser) UserInfo(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*UserInfoResponse, error) {
+	client := user.NewUserClient(m.cli.Conn())
+	return client.UserInfo(ctx, in, opts...)
 }

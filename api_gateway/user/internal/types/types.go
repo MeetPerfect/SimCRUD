@@ -33,8 +33,6 @@ type UpdatePasswordResponse struct {
 }
 
 type UserInfoResponse struct {
-	ID     int64  `json:"id"`
-	Name   string `json:"name"`
-	Mobile string `json:"mobile"`
-	Gender string `json:"gender"`
+	ID   int64  `json:"id"`
+	Name string `json:"name"`
 }

@@ -36,14 +36,14 @@ func (l *UpdatePasswordLogic) UpdatePassword(req *types.UpdatePasswordRequest) (
 		return nil, status.Error(400, "新密码不能为空")
 	}
 	// 安全获取uid，防止panic
-	uidVal := l.ctx.Value("uid")
-	if uidVal == nil {
-		return nil, status.Error(401, "未登录，请重新登录")
-	}
+	// uidVal := l.ctx.Value("uid")
+	// if uidVal == nil {
+	// 	return nil, status.Error(401, "未登录，请重新登录")
+	// }
 	// 上下文获取登录用户Id
 	userId, err := l.ctx.Value("uid").(json.Number).Int64()
 	if err != nil {
-		return nil, err
+		return nil, status.Error(401, "未登录，请重新登录")
 	}
 	_, err = l.svcCtx.UserRpc.UpdatePassword(l.ctx, &user.UpdatePasswordReq{
 		UserId:      userId,

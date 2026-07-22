@@ -18,6 +18,7 @@ type (
 
 		FindOneByNameAndNotDeleted(ctx context.Context, name string) (*User, error)
 		UpdatePassword(ctx context.Context, newPassword string, userId int64) error
+		FindById(ctx context.Context, userId int64) (*User, error)
 	}
 
 	customUserModel struct {
@@ -70,4 +71,21 @@ func (m *customUserModel) UpdatePassword(ctx context.Context, newPassword string
 	_, err := m.conn.ExecCtx(ctx, query, newPassword, userId)
 
 	return err
+}
+
+func (m *customUserModel) FindById(ctx context.Context, userId int64) (*User, error) {
+
+	query := fmt.Sprintf("select %s from %s where `id` = ? and `is_deleted` = 0", userRows, m.table)
+
+	var resp User
+
+	err := m.conn.QueryRowCtx(ctx, &resp, query, userId)
+	switch err {
+	case nil:
+		return &resp, nil
+	case sqlx.ErrNotFound:
+		return nil, ErrNotFound
+	default:
+		return nil, err
+	}
 }

@@ -34,9 +34,22 @@ message UpdatePasswordResp {
   
 }
 
+// 用户信息请求
+message UserInfoRequest {
+  int64 user_id = 1;
+}
+
+// 用户信息响应
+message UserInfoResponse {
+  int64 user_id = 1;
+	string username = 2;
+}
+
+
 service User {
   rpc Login (LoginReq) returns (LoginResp);
   rpc Registry (RegistryReq) returns (RegistryResp);
   rpc UpdatePassword (UpdatePasswordReq) returns (UpdatePasswordResp);
+  rpc UserInfo (UserInfoRequest) returns (UserInfoResponse);
 }
 
