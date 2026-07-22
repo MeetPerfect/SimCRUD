@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "./user";
+
+message LoginReq {
+    string username = 1;
+    string password = 2;
+}
+
+message LoginResp {
+  int64 user_id = 1;    // 用户id
+  string username = 2;     // 用户名
+}
+
+message RegistryReq {
+  string username = 1;
+  string password = 2;
+}
+
+message RegistryResp {
+  int64 user_id = 1; // 注册完返回ID信息
+	string username = 2;
+}
+
+message UpdatePasswordReq {
+  int64 user_id = 1;
+  string new_password = 2;
+}
+
+
+message UpdatePasswordResp {
+  
+}
+
+service User {
+  rpc Login (LoginReq) returns (LoginResp);
+  rpc Registry (RegistryReq) returns (RegistryResp);
+  rpc UpdatePassword (UpdatePasswordReq) returns (UpdatePasswordResp);
+}
+

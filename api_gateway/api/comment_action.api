@@ -1,0 +1,23 @@
+
+syntax = "v1"
+
+import "./login.api"
+import "./comment_action.api"
+
+@server (
+	prefix: /demo
+	group:  user
+)
+service service {
+	@handler Login
+	post /user/login (LoginReq) returns (LoginResp)
+}
+
+@server (
+	prefix: /demo
+	group:  comment
+)
+service service {
+	@handler CommentAction
+	get /comment/action (CommentActionReq) returns (CommentActionResp)
+}

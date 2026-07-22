@@ -1,0 +1,60 @@
+syntax = "v1"
+
+type (
+	// 注册请求
+	RegisterRequest {
+		Username string `json:"username"`
+		Password string `json:"password"`
+	}
+	// 注册响应
+	RegistryResponse {
+		ID       int64  `json:"id"`
+		Username string `json:"username"`
+	}
+	// 登录请求
+	LoginRequest {
+		Username string `json:"username"`
+		Password string `json:"password"`
+	}
+	// 登录响应
+	LoginResponse {
+		Token   string `json:"token"`
+		Expired int64  `json:"expired"`
+	}
+	// 用户信息响应
+	UserInfoResponse {
+		ID     int64  `json:"id"`
+		Name   string `json:"name"`
+		Mobile string `json:"mobile"`
+		Gender string `json:"gender"`
+	}
+	// 修改密码请求
+	UpdatePasswordRequest {
+		NewPassword string `json:"password"`
+	}
+	// 修改密码响应
+	UpdatePasswordResponse {
+		Success bool   `json:"success"`
+		Msg     string `json:"msg"`
+	}
+)
+
+service user {
+	@handler Registry
+	post /api/user/registry (RegisterRequest) returns (RegistryResponse)
+
+	@handler Login
+	post /api/user/login (LoginRequest) returns (LoginResponse)
+}
+
+@server (
+	jwt: Auth
+)
+service user {
+	@handler UserInfo
+	get /api/user/info returns (UserInfoResponse)
+
+	@handler UpdatePassword
+	post /api/user/updatepassword (UpdatePasswordRequest) returns (UpdatePasswordResponse)
+}
+
